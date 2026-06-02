@@ -1,0 +1,49 @@
+# Environments
+tax-env/
+env/
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Vector Database
+tax_db/
+
+# Documents
+# Ignore all files in Official Documents, but track the README.md placeholder
+Official Documents/*
+!Official Documents/README.md
+
+# Temp files
+tempCodeRunnerFile.py
+test.py
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

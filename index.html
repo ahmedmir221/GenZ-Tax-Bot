@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#09090e]">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaxBro 🦙 — Based Pakistani Tax AI</title>
+  <meta name="description" content="Pakistan's premium AI Tax Consultant — powered by Llama3 & FBR Law">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkBg: '#09090e',
+            surface: '#111119',
+            surfaceCard: '#171725',
+            borderNeon: 'rgba(139, 92, 246, 0.25)',
+            neonPurple: '#a78bfa',
+            neonBlue: '#60a5fa',
+            neonGreen: '#4ade80',
+            accentViolet: '#8b5cf6'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #09090e;
+    }
+
+    .neon-glow-glow {
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+    }
+
+    .neon-text-glow {
+      text-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.5);
+    }
+
+    @keyframes custom-bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.4;
+      }
+
+      50% {
+        transform: translateY(-6px);
+        opacity: 1;
+      }
+    }
+
+    .dot-bounce {
+      animation: custom-bounce 0.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="h-full text-[#e2e8f0] flex flex-col antialiased">
+
+  <header
+    class="bg-surface border-b border-borderNeon px-6 py-4 flex items-center justify-between sticky top-0 z-50 backdrop-blur-md bg-opacity-95 shadow-xl">
+    <div class="flex items-center gap-4">
+      <div
+        class="w-12 h-12 bg-gradient-to-tr from-accentViolet to-neonBlue rounded-xl flex items-center justify-center shadow-lg transform transition-transform hover:scale-105">
+        <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 15 L42 35 L30 35 Z" fill="#ffffff" />
+          <path d="M48 12 L53 32 L43 32 Z" fill="#e2e8f0" />
+          <path d="M35 35 H55 L50 75 H40 Z" fill="#ffffff" opacity="0.9" />
+          <path d="M52 35 L68 40 L54 48 Z" fill="#cbd5e1" />
+          <path d="M42 33 H60 L56 41 H46 Z" fill="#09090e" stroke="#4ade80" stroke-width="3" />
+          <line x1="42" y1="36" x2="60" y2="36" stroke="#4ade80" stroke-width="2" />
+          <path d="M38 75 H52 L45 88 Z" fill="#a78bfa" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1
+            class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-neonPurple to-neonBlue bg-clip-text text-transparent neon-text-glow">
+            TaxBro 🦙</h1>
+          <span
+            class="bg-gradient-to-r from-accentViolet to-neonBlue text-[10px] uppercase font-bold px-2 py-0.5 rounded text-white tracking-widest">v2.0
+            Beta</span>
+        </div>
+        <p class="text-xs text-gray-400 font-medium">Pakistan's Premium AI Tax Consultant — Powered by Llama3 & FBR Law
+        </p>
+      </div>
+    </div>
+    <div>
+      <span id="statusBadge"
+        class="text-xs font-semibold px-3 py-1.5 rounded-full border bg-opacity-10 flex items-center gap-1.5 border-amber-500/30 text-amber-400 bg-amber-500">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>⏳ System Checking...
+      </span>
+    </div>
+  </header>
+
+  <nav class="bg-surface/60 border-b border-borderNeon px-6 py-2 flex gap-2">
+    <button id="btn-tab-chat"
+      class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-white bg-accentViolet/20 border border-accentViolet shadow-[0_0_15px_rgba(139,92,246,0.15)]"
+      onclick="switchTab('chat')">
+      <svg class="w-4 h-4 text-neonPurple" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+        </path>
+      </svg>
+      Chat Assistant
+    </button>
+    <button id="btn-tab-calc"
+      class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-400 hover:text-white hover:bg-surfaceCard"
+      onclick="switchTab('calc')">
+      <svg class="w-4 h-4 text-neonBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 002-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+        </path>
+      </svg>
+      Tax Calculator
+    </button>
+    <button id="btn-tab-about"
+      class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-400 hover:text-white hover:bg-surfaceCard"
+      onclick="switchTab('about')">
+      <svg class="w-4 h-4 text-neonGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+      </svg>
+      Developer Core
+    </button>
+  </nav>
+
+  <main class="flex-1 overflow-hidden relative">
+
+    <section id="tab-chat" class="h-full flex flex-col">
+      <div id="chatMessages" class="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-4">
+        <div
+          class="max-w-[80%] bg-surfaceCard border border-borderNeon p-4 rounded-2xl rounded-bl-none self-start shadow-md">
+          <p class="text-sm leading-relaxed text-gray-200">
+            Yo! I'm <strong class="text-neonPurple">TaxBro</strong> 🦙 — your local, hyper-focused AI tax consultant fr
+            fr.
+          </p>
+          <p class="text-sm leading-relaxed text-gray-200 mt-2">
+            I scan verified FBR laws, provincial rules, and incoming compliance changes. Ask me anything about
+            withholding taxes, filers vs non-filers, or structural procedures. No cap, I got you. 💸
+          </p>
+          <p class="text-[11px] text-gray-500 mt-3 font-semibold tracking-wide uppercase">
+            ⚠️ General Guidance Only • Verify figures before filing
+          </p>
+        </div>
+      </div>
+
+      <div id="quickPrompts" class="px-6 py-3 flex flex-wrap gap-2 justify-center bg-darkBg/40 backdrop-blur">
+        <button onclick="sendQuick(this.textContent)"
+          class="text-xs bg-surface border border-borderNeon hover:border-neonPurple/50 hover:bg-surfaceCard px-3 py-2 rounded-full text-gray-400 hover:text-white transition-all transform hover:-translate-y-0.5">What
+          are the 2025-26 salary tax slabs?</button>
+        <button onclick="sendQuick(this.textContent)"
+          class="text-xs bg-surface border border-borderNeon hover:border-neonPurple/50 hover:bg-surfaceCard px-3 py-2 rounded-full text-gray-400 hover:text-white transition-all transform hover:-translate-y-0.5">Am
+          I safe from tax if I earn under 600k?</button>
+        <button onclick="sendQuick(this.textContent)"
+          class="text-xs bg-surface border border-borderNeon hover:border-neonPurple/50 hover:bg-surfaceCard px-3 py-2 rounded-full text-gray-400 hover:text-white transition-all transform hover:-translate-y-0.5">What
+          is the tax rate on cash withdrawals for Non-Filers?</button>
+        <button onclick="sendQuick(this.textContent)"
+          class="text-xs bg-surface border border-borderNeon hover:border-neonPurple/50 hover:bg-surfaceCard px-3 py-2 rounded-full text-gray-400 hover:text-white transition-all transform hover:-translate-y-0.5">How
+          do provincial sales taxes differ on services across Pakistan?</button>
+      </div>
+
+      <div
+        class="p-4 bg-surface border-t border-borderNeon flex gap-3 items-center shadow-[0_-10px_30px_rgba(0,0,0,0.3)]">
+        <input type="text" id="chatInput" placeholder="Ask TaxBro about compliance or filing status... 💬"
+          class="flex-1 bg-surfaceCard border border-borderNeon rounded-xl px-5 py-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-accentViolet focus:ring-1 focus:ring-accentViolet transition-all"
+          onkeydown="if(event.key==='Enter')sendMessage()">
+        <button id="sendBtn" onclick="sendMessage()"
+          class="bg-gradient-to-r from-accentViolet to-neonBlue hover:opacity-90 active:scale-95 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-md flex items-center gap-2">
+          <span>Send</span>
+          <svg class="w-4 h-4 transform rotate-90" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l92-7-9-7v14z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="tab-calc" class="hidden h-full overflow-y-auto px-6 py-8 flex justify-center items-start">
+      <div class="w-full max-w-2xl bg-surface border border-borderNeon rounded-2xl p-6 md:p-8 shadow-2xl relative">
+        <div class="absolute top-0 right-0 mt-4 mr-4 text-3xl opacity-20">📊</div>
+        <h2 class="text-2xl font-extrabold bg-gradient-to-r from-white to-neonBlue bg-clip-text text-transparent mb-1">
+          Salary Tax Engine</h2>
+        <p class="text-xs text-gray-400 mb-6 font-medium">Calculations accurately mapped to the FY 2025-26 Progressive
+          Tax Slabs (Finance Act 2025)</p>
+
+        <div class="space-y-4">
+          <div>
+            <label for="salaryInput" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Gross
+              Monthly Income (PKR)</label>
+            <div class="relative">
+              <span class="absolute left-4 top-3.5 text-gray-500 font-bold text-sm">Rs.</span>
+              <input type="text" id="salaryInput" placeholder="e.g., 150,000"
+                class="w-full bg-surfaceCard border border-borderNeon rounded-xl pl-12 pr-4 py-3 text-lg font-semibold text-white placeholder-gray-600 outline-none focus:border-neonBlue transition-all"
+                oninput="formatSalaryInput(this)" onkeydown="if(event.key==='Enter')calculateFbrTax()">
+            </div>
+          </div>
+          <button onclick="calculateFbrTax()"
+            class="w-full bg-gradient-to-r from-neonBlue to-accentViolet text-white font-bold py-3.5 rounded-xl text-sm transition-all transform hover:-translate-y-0.5 shadow-lg shadow-blue-500/10">Run
+            Calculator Math 💸</button>
+        </div>
+
+        <div id="calcResult" class="hidden mt-8 border-t border-borderNeon/60 pt-6 animate-fade-in">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-surfaceCard/60 border border-borderNeon/40 p-4 rounded-xl">
+              <span class="block text-[10px] uppercase font-bold text-gray-500 tracking-wider mb-1">Annual Gross
+                Income</span>
+              <span id="resAnnualGross" class="text-lg font-bold text-white">—</span>
+            </div>
+            <div class="bg-surfaceCard/60 border border-borderNeon/40 p-4 rounded-xl">
+              <span class="block text-[10px] uppercase font-bold text-gray-500 tracking-wider mb-1">Assigned Tax Slab
+                Tier</span>
+              <span id="resTaxSlab"
+                class="text-sm font-bold text-neonPurple bg-neonPurple/10 px-2.5 py-1 rounded border border-neonPurple/20 inline-block mt-0.5">—</span>
+            </div>
+            <div class="bg-surfaceCard/60 border border-borderNeon/40 p-4 rounded-xl">
+              <span class="block text-[10px] uppercase font-bold text-gray-500 tracking-wider mb-1">Annual Income
+                Tax</span>
+              <span id="resAnnualTax" class="text-lg font-bold text-red-400">—</span>
+            </div>
+            <div class="bg-surfaceCard/60 border border-borderNeon/40 p-4 rounded-xl">
+              <span class="block text-[10px] uppercase font-bold text-gray-500 tracking-wider mb-1">Monthly Deductible
+                Tax</span>
+              <span id="resMonthlyTax" class="text-lg font-bold text-red-400">—</span>
+            </div>
+            <div class="bg-surfaceCard/60 border border-borderNeon/40 p-4 rounded-xl md:col-span-2">
+              <span class="block text-[10px] uppercase font-bold text-gray-500 tracking-wider mb-1">Effective Combined
+                Tax Rate</span>
+              <span id="resEffectiveRate" class="text-lg font-bold text-neonBlue">—</span>
+            </div>
+            <div
+              class="bg-gradient-to-r from-neonGreen/10 to-emerald-500/10 border border-neonGreen/30 p-4 rounded-xl md:col-span-2 shadow-inner">
+              <span class="block text-[10px] uppercase font-bold text-emerald-400 tracking-wider mb-1">💰 Net Take-Home
+                (Monthly After Deductions)</span>
+              <span id="resNetMonthly" class="text-2xl font-black text-neonGreen tracking-tight">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-about" class="hidden h-full overflow-y-auto px-6 py-12 flex justify-center items-center">
+      <div
+        class="w-full max-w-md bg-surface border border-borderNeon rounded-3xl p-8 text-center shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-10 -left-10 w-32 height-32 bg-neonPurple/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-10 -right-10 w-32 height-32 bg-neonBlue/10 rounded-full blur-2xl"></div>
+
+        <div
+          class="w-20 h-20 bg-gradient-to-br from-accentViolet to-neonPurple rounded-full mx-auto mb-4 flex items-center justify-center font-black text-2xl tracking-tighter text-white neon-glow-glow border-2 border-white/10">
+          AM
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-1">Ahmed Mir</h2>
+        <div class="text-xs text-neonPurple font-bold uppercase tracking-widest mb-1">Computer Engineering Graduate
+        </div>
+        <p
+          class="text-sm text-gray-400 leading-relaxed mb-6 bg-surfaceCard/40 border border-borderNeon/30 rounded-xl p-4">
+          Built <strong class="text-white">TaxBro</strong> because parsing local FBR tax codes shouldn't feel like
+          decoding ancient scrolls. This system utilizes async LangChain vector pipelines, contextual Chroma engines,
+          and a tailored local LLM setup. ☕
+        </p>
+
+        <div class="flex gap-3 justify-center">
+          <a href="https://www.linkedin.com/in/ahmed-mir-247325139" target="_blank"
+            class="px-5 py-2.5 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 text-xs font-bold transition-all flex items-center gap-2">
+            <span>LinkedIn Profile</span> 🔗
+          </a>
+          <a href="https://github.com/ahmedmir221" target="_blank"
+            class="px-5 py-2.5 rounded-xl border border-gray-600 bg-gray-800/40 hover:bg-gray-800 text-gray-300 text-xs font-bold transition-all flex items-center gap-2">
+            <span>GitHub Core</span> 🐙
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // System state variables
+    let conversationMemory = [];
+    let networkOperationActive = false;
+
+    // ── TAB INTERACTION ARCHITECTURE ──
+    type = "text/javascript"
+    function switchTab(targetTabId) {
+      const tabs = ['chat', 'calc', 'about'];
+      tabs.forEach(tab => {
+        const element = document.getElementById(`tab-${tab}`);
+        const button = document.getElementById(`btn-tab-${tab}`);
+        if (tab === targetTabId) {
+          element.classList.remove('hidden');
+          button.className = "px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-white bg-accentViolet/20 border border-accentViolet shadow-[0_0_15px_rgba(139,92,246,0.15)]";
+        } else {
+          element.classList.add('hidden');
+          button.className = "px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-400 hover:text-white hover:bg-surfaceCard";
+        }
+      });
+    }
+
+    // ── LIVE ENGINE HEALTH MONITORING ──
+    async function checkOllamaBackendStatus() {
+      const statusBadge = document.getElementById('statusBadge');
+      try {
+        const response = await fetch('/api/status');
+        const data = await response.json();
+
+        if (data.ollama_online && data.brain_ready) {
+          statusBadge.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-opacity-10 flex items-center gap-1.5 border-neonGreen/30 text-neonGreen bg-neonGreen';
+          statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span>✅ TaxBro Engine Ready';
+        } else if (data.ollama_online) {
+          statusBadge.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-opacity-10 flex items-center gap-1.5 border-neonBlue/30 text-neonBlue bg-neonBlue';
+          statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-neonBlue animate-pulse"></span>⏳ Parsing Vector Store...';
+        } else {
+          statusBadge.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-opacity-10 flex items-center gap-1.5 border-red-500/30 text-red-400 bg-red-500';
+          statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-400"></span>❌ Ollama Connection Failed';
+        }
+      } catch (err) {
+        statusBadge.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-opacity-10 flex items-center gap-1.5 border-red-500/30 text-red-400 bg-red-500';
+        statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-400"></span>❌ API Server Offline';
+      }
+    }
+    // Run initial health verification routine and establish polling intervals
+    checkOllamaBackendStatus();
+    setInterval(checkOllamaBackendStatus, 12000);
+
+    // ── CHAT AND CORE INTERFACE PIPELINES ──
+    function appendUIMessageBubble(author, rawMessageText, processingMetrics) {
+      const messagesContainer = document.getElementById('chatMessages');
+      const wrapperDiv = document.createElement('div');
+
+      if (author === 'user') {
+        wrapperDiv.className = "max-w-[80%] bg-gradient-to-br from-accentViolet to-neonBlue p-4 rounded-2xl rounded-br-none self-end text-white shadow-xl transform transition-all";
+      } else {
+        wrapperDiv.className = "max-w-[80%] bg-surfaceCard border border-borderNeon p-4 rounded-2xl rounded-bl-none self-start shadow-md text-gray-200 transform transition-all";
+      }
+
+      // Convert standard bold Markdown tags to HTML elements natively
+      let formattedHtmlContent = rawMessageText
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+        .replace(/\n/g, '<br>');
+
+      wrapperDiv.innerHTML = `<p class="text-sm leading-relaxed">${formattedHtmlContent}</p>`;
+
+      if (processingMetrics) {
+        wrapperDiv.innerHTML += `<div class="text-[10px] text-gray-500 mt-2 font-mono flex items-center gap-1"><span>⚡ inference latency: ${processingMetrics}</span></div>`;
+      }
+
+      messagesContainer.appendChild(wrapperDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function toggleSourcePanel(toggleElement) {
+      const targetPanel = toggleElement.nextElementSibling;
+      if (targetPanel.style.display === "block") {
+        targetPanel.style.display = "none";
+        toggleElement.textContent = "Show Extracted Source Contexts ▾";
+      } else {
+        targetPanel.style.display = "block";
+        toggleElement.textContent = "Hide Extracted Source Contexts ▴";
+      }
+    }
+
+    function displayClientTypingIndicator() {
+      const messagesContainer = document.getElementById('chatMessages');
+      const indicatorDiv = document.createElement('div');
+      indicatorDiv.className = "bg-surfaceCard border border-borderNeon px-5 py-3 rounded-2xl rounded-bl-none self-start flex items-center gap-1 shadow-md";
+      indicatorDiv.id = "asyncTypingIndicator";
+      indicatorDiv.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-neonPurple dot-bounce"></span>
+                <span class="w-2 h-2 rounded-full bg-neonPurple dot-bounce" style="animation-delay: 0.2s"></span>
+                <span class="w-2 h-2 rounded-full bg-neonPurple dot-bounce" style="animation-delay: 0.4s"></span>
+            `;
+      messagesContainer.appendChild(indicatorDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function clearClientTypingIndicator() {
+      const activeIndicator = document.getElementById('asyncTypingIndicator');
+      if (activeIndicator) activeIndicator.remove();
+    }
+
+    function sendQuick(extractedPromptText) {
+      document.getElementById('chatInput').value = extractedPromptText;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const chatInputElement = document.getElementById('chatInput');
+      const outboundMessageString = chatInputElement.value.trim();
+      if (!outboundMessageString || networkOperationActive) return;
+
+      // Permanently close quick suggestions panel after the first text submission
+      const quickPromptsPanel = document.getElementById('quickPrompts');
+      if (quickPromptsPanel) quickPromptsPanel.remove();
+
+      networkOperationActive = true;
+      document.getElementById('sendBtn').disabled = true;
+      chatInputElement.value = '';
+
+      appendUIMessageBubble('user', outboundMessageString);
+      conversationMemory.push({ role: 'user', content: outboundMessageString });
+      displayClientTypingIndicator();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: outboundMessageString, history: conversationMemory })
+        });
+
+        clearClientTypingIndicator();
+
+        if (!response.ok) {
+          const parsedError = await response.json().catch(() => ({ detail: 'Service Error encountered.' }));
+          appendUIMessageBubble('bot', `❌ operational Error: ${parsedError.detail || 'Internal processing anomaly.'}`);
+        } else {
+          const responseData = await response.json();
+          const computedLatency = responseData.response_time ? responseData.response_time.toFixed(2) + 's' : '0.00s';
+
+          appendUIMessageBubble('bot', responseData.answer, computedLatency);
+          conversationMemory.push({ role: 'assistant', content: responseData.answer });
+        }
+      } catch (networkException) {
+        clearClientTypingIndicator();
+        appendUIMessageBubble('bot', `❌ Network anomaly detected. Verify local server runtime. Exception: ${networkException.message}`);
+      }
+
+      networkOperationActive = false;
+      document.getElementById('sendBtn').disabled = false;
+      chatInputElement.focus();
+    }
+
+    // ── CLIENT-SIDE SALARY TAX SLAB CALCULATOR ENGINE ──
+    function formatSalaryInput(inputElement) {
+      let processedNumericString = inputElement.value.replace(/[^0-9]/g, '');
+      if (processedNumericString) {
+        inputElement.value = parseInt(processedNumericString, 10).toLocaleString('en-PK');
+      }
+    }
+
+    function calculateFbrTax() {
+      const targetRawInputString = document.getElementById('salaryInput').value.replace(/[^0-9]/g, '');
+      const calculatedMonthlyIncome = parseFloat(targetRawInputString);
+
+      if (!calculatedMonthlyIncome || calculatedMonthlyIncome < 0) return;
+
+      // Project monthly gross income into annualized valuation
+      const computedAnnualGrossIncome = calculatedMonthlyIncome * 12;
+
+      // Verified Progressive Salary Slabs matching FY 2025-26 (Finance Act 2025)
+      // Parameters schema: [Slab Upper boundary, Fixed Cumulative Tax baseline, Marginal Percentage rate, Slab Lower boundary base]
+      const regionalFbrSlabMatrix = [
+        [600000, 0, 0.00, 0],
+        [1200000, 0, 0.05, 600000],
+        [2200000, 30000, 0.11, 1200000],
+        [3200000, 140000, 0.23, 2200000],
+        [4100000, 370000, 0.30, 3200000],
+        [Infinity, 640000, 0.35, 4100000]
+      ];
+
+      let cumulativeComputedTax = 0;
+      let descriptiveSlabLabel = '';
+      let assignedMarginalPercentage = 0;
+
+      for (const [upperLimit, baselineFixedTax, marginalRate, lowerLimit] of regionalFbrSlabMatrix) {
+        if (computedAnnualGrossIncome <= upperLimit) {
+          cumulativeComputedTax = baselineFixedTax + ((computedAnnualGrossIncome - lowerLimit) * marginalRate);
+          assignedMarginalPercentage = Math.round(marginalRate * 100);
+          descriptiveSlabLabel = `Tier Allocation: ${assignedMarginalPercentage}% Marginal Bracket`;
+          break;
+        }
+      }
+
+      const formatCurrencyPKR = (amountValue) => 'Rs. ' + Math.round(amountValue).toLocaleString('en-PK');
+      const totalEffectiveTaxRate = computedAnnualGrossIncome > 0 ? ((cumulativeComputedTax / computedAnnualGrossIncome) * 100).toFixed(2) : '0.00';
+
+      const computedMonthlyTaxDeduction = cumulativeComputedTax / 12;
+      const absoluteNetMonthlyTakeHome = calculatedMonthlyIncome - computedMonthlyTaxDeduction;
+
+      // Bind values directly back to DOM elements
+      document.getElementById('resAnnualGross').textContent = formatCurrencyPKR(computedAnnualGrossIncome);
+      document.getElementById('resTaxSlab').textContent = descriptiveSlabLabel;
+      document.getElementById('resAnnualTax').textContent = formatCurrencyPKR(cumulativeComputedTax);
+      document.getElementById('resMonthlyTax').textContent = formatCurrencyPKR(computedMonthlyTaxDeduction);
+      document.getElementById('resEffectiveRate').textContent = `${totalEffectiveTaxRate}%`;
+      document.getElementById('resNetMonthly').textContent = formatCurrencyPKR(absoluteNetMonthlyTakeHome);
+
+      // Display UI output wrapper card cleanly via class animations
+      document.getElementById('calcResult').classList.remove('hidden');
+    }
+  </script>
+</body>
+
+</html>
