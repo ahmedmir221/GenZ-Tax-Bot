@@ -1,0 +1,47 @@
+# ==============================================================================
+# GenZ TaxBro — Requirements (FY 2025-26 Edition)
+# Core FastAPI + LangChain LCEL + Ollama + ChromaDB stack
+# Run: pip install -r requirements.txt
+# ==============================================================================
+
+# ── Web Framework & Server ──────────────────────────────────────────────────
+fastapi==0.136.3
+uvicorn==0.48.0
+starlette==1.1.0
+python-multipart==0.0.29
+
+# ── LangChain Stack ─────────────────────────────────────────────────────────
+langchain==1.3.2
+langchain-core==1.4.0
+langchain-ollama==1.1.0
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+
+# ── Local LLM (Ollama client) ────────────────────────────────────────────────
+ollama==0.6.2
+
+# ── Vector Store ────────────────────────────────────────────────────────────
+chromadb==1.5.9
+
+# ── Embeddings (HuggingFace, local) ─────────────────────────────────────────
+sentence-transformers==5.5.1
+transformers==5.9.0
+torch==2.12.0
+tokenizers==0.22.2
+huggingface_hub==1.16.4
+
+# ── PDF Processing ───────────────────────────────────────────────────────────
+pypdf==6.12.2
+
+# ── HTTP Client (used for Ollama status checks) ──────────────────────────────
+httpx==0.28.1
+
+# ── Data Validation ─────────────────────────────────────────────────────────
+pydantic==2.13.4
+pydantic-settings==2.14.1
+
+# ── Utilities ───────────────────────────────────────────────────────────────
+python-dotenv==1.2.2
+tenacity==8.5.0
+tqdm==4.67.3
+numpy==1.26.4
