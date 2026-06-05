@@ -39,8 +39,6 @@ tax_db/
 Official Documents/*
 !Official Documents/README.md
 
-# Screenshots (local only)
-screenshots/
 
 # Temp / scratch files
 tempCodeRunnerFile.py
